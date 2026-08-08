@@ -50,7 +50,7 @@ export function WaitlistFormView({ copy, storeLine, className = '', idPrefix = '
             setMessage(undefined)
 
             try {
-                const response = await fetch('/api/waitlist', {
+                const response = await fetch('/api/waitlist.php', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
