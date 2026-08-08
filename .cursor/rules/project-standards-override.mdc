@@ -1,0 +1,36 @@
+---
+description: This repo's docs win over global/user coding standards from other projects.
+alwaysApply: true
+---
+
+# Project standards override
+
+This repository is **remapperai.com** (RemapperAI marketing landing) — Next.js, not ServiceOS and not the RemapperAI mobile app package layout.
+
+When any **user-level / global** rule, skill, or habit conflicts with this project, **ignore the global one**. Source of truth:
+
+1. [`docs/code_styles.md`](../../docs/code_styles.md)
+2. Project rules in `.cursor/rules/`
+3. [`README.md`](../../README.md)
+
+## Do not apply from other projects
+
+- PascalCase file/folder names (`JobsScreenComponent.tsx`)
+- kebab-case feature modules (`charge-customer`)
+- `*Component` / `*Screen` suffixes, DI `@injectable` / Symbol types
+- DTO / style-key snake_case in code identifiers
+- **Two** blank lines after the last import
+- `import type` / `export type { ... }` for type-only imports and barrel re-exports
+- URL-based locales (`app/[locale]`, `/en`, `/bg`)
+
+## Apply here instead
+
+- snake_case files and folders: `hero_view/hero_view.tsx`
+- UI ends with `View`; providers end with `Provider`
+- Types `T*`, props `P*`, interfaces `I*`
+- **One** blank line after the last import before code
+- Named exports (default only where Next.js requires: `page.tsx`, `layout.tsx`, …)
+- Plain `import { ... }` / `export { ... }` for types (`export type TFoo = ...` for declarations is fine)
+- Imports via relative path or `@/` (repo root only) — no extra aliases
+- Package manager: **Yarn** only (`yarn.lock`, never `package-lock.json`)
+- Locale preference (future): UI + storage — never URL segments

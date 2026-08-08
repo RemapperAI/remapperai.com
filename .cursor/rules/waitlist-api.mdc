@@ -1,0 +1,38 @@
+---
+description: Waitlist API route, Zod (Zod 4), Resend, honeypot, and rate limiting conventions.
+globs: "app/api/**/*.{ts,tsx},lib/**/*.{ts,tsx},components/waitlist_*/**/*"
+alwaysApply: false
+---
+
+# Waitlist API
+
+## Flow
+
+1. Client `WaitlistFormView` → `POST /api/waitlist` JSON `{ email, website? }`
+2. Rate-limit by IP (`lib/rate_limit.ts`)
+3. Validate with `waitlistSchema` (`lib/waitlist_schema.ts`)
+4. Honeypot `website` filled → return `{ ok: true }` (no side effects)
+5. Resend: audience and/or notify email from env
+
+## Zod 4
+
+- Prefer top-level formats: `z.email()`, not deprecated `z.string().email()`
+- Trim then validate: `z.string().trim().pipe(z.email())`
+
+```ts
+export const waitlistSchema = z.object({
+    email: z.string().trim().pipe(z.email()),
+    website: z.string().optional(),
+})
+```
+
+## Env
+
+- `RESEND_API_KEY`, `WAITLIST_AUDIENCE_ID`, `WAITLIST_NOTIFY_TO`, `RESEND_FROM`
+- Dev without Resend: accept + log; production without config: `503`
+- Duplicate contacts: treat as success
+
+## Client form
+
+- Loading / success / error states; honeypot field hidden from UI
+- Success copy from messages; do not clear success once shown

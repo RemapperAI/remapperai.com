@@ -1,0 +1,42 @@
+---
+description: Single-page RemapperAI landing constraints — stack, i18n, waitlist, performance, brand copy.
+alwaysApply: true
+---
+
+# Next.js landing
+
+Canonical site: **www.remapperai.com**. One landing page — not a multi-page marketing site.
+
+## Stack
+
+- Next.js App Router + React + TypeScript + Tailwind
+- Motion via `LazyMotion` / `domAnimation` for scroll islands; prefer CSS for hero/atmosphere
+- Waitlist: `POST /api/waitlist` + Zod + Resend
+- Yarn only: `yarn dev`, `yarn build`, `yarn typecheck`, `yarn format`
+
+## i18n
+
+- Copy in `messages/en.ts`; resolve with `getMessages()`
+- Future locales: UI picker + cookie/`localStorage` — **never** `app/[locale]` or `/en`/`/bg`
+- No language switcher until a second locale ships
+
+## Product copy
+
+- Brand-agnostic — no OEM / marque names (no Mercedes, etc.)
+- Waitlist + “Coming soon on the App Store and Google Play”
+- Footer: year + All rights reserved
+
+## Performance / motion
+
+- Prefer Server Components; `'use client'` only for form, Motion provider, reveal
+- Respect `prefers-reduced-motion`
+- No UI kits, icon packs, or analytics unless explicitly requested
+- Keep client JS small; atmosphere via CSS, not heavy libraries
+
+## Structure
+
+```
+app/page.tsx | layout.tsx | api/waitlist/route.ts
+components/<name>_view/<name>_view.tsx
+lib/  messages/  public/
+```

@@ -1,0 +1,276 @@
+@import 'tailwindcss';
+
+:root {
+    --background: #050507;
+    --foreground: #e8ecf4;
+    --muted: #8b93a7;
+    --accent: #2eb7ff;
+    --accent-hover: #5cc6ff;
+    --accent-dim: rgba(46, 183, 255, 0.14);
+    --line: rgba(232, 236, 244, 0.1);
+    --surface-deep: #030304;
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-muted: var(--muted);
+    --color-accent: var(--accent);
+    --color-accent-hover: var(--accent-hover);
+    --color-accent-dim: var(--accent-dim);
+    --color-line: var(--line);
+    --color-surface-deep: var(--surface-deep);
+    --font-display: var(--font-syne);
+    --font-sans: var(--font-dm-sans);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-dm-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+    background: var(--accent-dim);
+    color: var(--foreground);
+}
+
+.atmosphere-wash {
+    background: radial-gradient(ellipse 120% 80% at 50% -10%, rgba(46, 183, 255, 0.08), transparent 55%), radial-gradient(ellipse 90% 70% at 50% 110%, rgba(46, 183, 255, 0.05), transparent 50%), linear-gradient(180deg, #07090f 0%, #050507 40%, #04050a 100%);
+}
+
+.atmosphere-glow {
+    filter: blur(90px);
+    will-change: transform, opacity;
+}
+
+.atmosphere-glow-a {
+    top: 8%;
+    left: -25%;
+    background: radial-gradient(circle, rgba(46, 183, 255, 0.28) 0%, transparent 68%);
+    animation: atmosphere-travel-a 18s ease-in-out infinite alternate;
+}
+
+.atmosphere-glow-b {
+    top: 35%;
+    right: -20%;
+    background: radial-gradient(circle, rgba(90, 70, 180, 0.18) 0%, transparent 70%);
+    animation: atmosphere-travel-b 24s ease-in-out infinite alternate;
+}
+
+.atmosphere-glow-c {
+    bottom: -15%;
+    left: 10%;
+    background: radial-gradient(circle, rgba(46, 183, 255, 0.16) 0%, transparent 70%);
+    animation: atmosphere-travel-c 21s ease-in-out infinite alternate;
+}
+
+@keyframes atmosphere-travel-a {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 0.4;
+    }
+
+    50% {
+        transform: translate3d(55vw, 18vh, 0) scale(1.15);
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translate3d(85vw, -6vh, 0) scale(1.05);
+        opacity: 0.5;
+    }
+}
+
+@keyframes atmosphere-travel-b {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 0.3;
+    }
+
+    50% {
+        transform: translate3d(-50vw, -12vh, 0) scale(1.2);
+        opacity: 0.55;
+    }
+
+    100% {
+        transform: translate3d(-80vw, 20vh, 0) scale(1.08);
+        opacity: 0.35;
+    }
+}
+
+@keyframes atmosphere-travel-c {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 0.28;
+    }
+
+    50% {
+        transform: translate3d(30vw, -25vh, 0) scale(1.18);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: translate3d(60vw, -40vh, 0) scale(1.1);
+        opacity: 0.32;
+    }
+}
+
+@keyframes speed-drift {
+    from {
+        transform: translateX(-4%);
+    }
+
+    to {
+        transform: translateX(4%);
+    }
+}
+
+@keyframes car-float {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes hero-rise {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.speed-lines-idle {
+    animation: speed-drift 16s ease-in-out infinite alternate;
+    mask-image: linear-gradient(90deg, transparent 0%, black 14%, black 78%, transparent 100%);
+    will-change: transform;
+}
+
+.car-idle-float {
+    animation: car-float 5.5s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+.hero-rise {
+    animation: hero-rise 0.45s ease-out both;
+}
+
+.hero-rise-delay-1 {
+    animation-delay: 0.08s;
+}
+
+.hero-rise-delay-2 {
+    animation-delay: 0.16s;
+}
+
+.hero-rise-delay-3 {
+    animation-delay: 0.24s;
+}
+
+.hero-rise-delay-4 {
+    animation-delay: 0.32s;
+}
+
+.hero-rise-delay-5 {
+    animation-delay: 0.42s;
+}
+
+@keyframes scroll-hint-bounce {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(4px);
+    }
+}
+
+.scroll-hint {
+    animation: scroll-hint-bounce 1.6s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+.section-shell {
+    position: relative;
+    padding-inline: 1.25rem;
+    padding-block: 5.5rem;
+}
+
+@media (min-width: 640px) {
+    .section-shell {
+        padding-inline: 2rem;
+        padding-block: 7rem;
+    }
+}
+
+.section-inner {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 42rem;
+}
+
+.section-inner-wide {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 52rem;
+}
+
+.section-title {
+    font-family: var(--font-syne), system-ui, sans-serif;
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    text-align: center;
+    color: var(--foreground);
+}
+
+.section-lead {
+    margin-inline: auto;
+    margin-top: 1rem;
+    max-width: 34ch;
+    text-align: center;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .speed-lines-idle,
+    .car-idle-float,
+    .hero-rise,
+    .scroll-hint,
+    .atmosphere-glow-a,
+    .atmosphere-glow-b,
+    .atmosphere-glow-c {
+        animation: none;
+    }
+
+    .motion-safe-only {
+        display: none !important;
+    }
+}

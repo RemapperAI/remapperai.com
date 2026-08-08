@@ -1,0 +1,48 @@
+---
+description: React/TSX patterns for Views, Motion islands, and Tailwind on the landing.
+globs: "**/*.{tsx,ts}"
+alwaysApply: false
+---
+
+# React / TSX
+
+## Components
+
+- Presentational pieces: `*View` in `components/<snake>/<snake>.tsx`
+- Export `P*` props type next to the component; destructure props in the signature
+- Providers: `*Provider` (e.g. `MotionProvider`)
+
+```tsx
+export type PHeroView = {
+    brand: string
+    copy: TMessages['hero']
+}
+
+export function HeroView({ brand, copy }: PHeroView) {
+```
+
+## JSX shape
+
+- One blank line between sibling JSX elements
+- Text content on its own line between tags
+- 2+ props → one prop per line
+- Prefer `&&` over `? … : null`
+- Both branches JSX → broken ternary (`?` / `:` on their own lines)
+
+## Hooks
+
+- Stateful components: wrap handlers in `useCallback`; name them `handle*`
+- Do not wrap `useState` setters
+- `useMemo` only for derived arrays/objects passed to children when deps change
+
+## Styling
+
+- Tailwind utilities in JSX; brand tokens in `app/globals.css`
+- No new UI component libraries
+- Shared section rhythm: `section-shell`, `section-inner`, `section-title`, `section-lead` when extending below-fold sections
+
+## Client islands
+
+- `'use client'` only when needed (forms, Motion `m.*`, `useReducedMotion`)
+- Wrap Motion usage under `MotionProvider` (`LazyMotion` + `domAnimation`)
+- Do not leave critical content at `opacity: 0` waiting on Motion features — CSS for hero entrance
