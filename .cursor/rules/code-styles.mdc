@@ -1,0 +1,46 @@
+---
+description: Naming, formatting, imports, TypeScript, and spacing. Full detail in docs/code_styles.md.
+alwaysApply: true
+---
+
+# Code styles
+
+Full rules: [`docs/code_styles.md`](../../docs/code_styles.md). That document wins over global/editor conventions.
+
+## Naming
+
+| Kind | Convention | Example |
+|------|------------|---------|
+| Files / folders | snake_case only | `waitlist_form_view.tsx` |
+| Code identifiers | camelCase / PascalCase — never snake_case | `storeLine`, `HeroView` |
+| Types | `T` + PascalCase | `TMessages` |
+| Props | `P` + component name | `PHeroView` |
+| Interfaces | `I` + PascalCase | `IThing` |
+| UI | PascalCase + `View` | `WaitlistFormView` |
+| Providers | PascalCase + `Provider` | `MotionProvider` |
+| Handlers | `handle` + PascalCase | `handleSubmit` |
+| Constants | SCREAMING_SNAKE_CASE | `WINDOW_MS` |
+
+File name = snake_case of main export: `HeroView` → `components/hero_view/hero_view.tsx`. Next reserved: `page.tsx`, `layout.tsx`, `route.ts`, `globals.css`.
+
+## Formatting
+
+- No semicolons (except in `for` loops); never start a line with `;`
+- Single quotes (including JSX); 4 spaces; trailing commas in multi-line lists
+- Signatures stay on one line; unions with 3+ members: one per line with leading `|`
+- `switch` is **forbidden** — use `Map` / lookup tables
+- Prettier: `yarn format` / `yarn format:check` (`.prettierrc.json`)
+
+## Imports
+
+- Group with `// Label` comments; one blank line between groups
+- **One** blank line after the last import (not two)
+- Never `import type` / `export type { ... }` re-exports — plain `import { TMessages } from '...'`
+- Order: `'use client'` → React → Next → third-party domain → Components/Lib/Messages/Styles → Types
+
+## Exports and TypeScript
+
+- Named exports; default only for Next App Router entry files
+- `P*` props type above the component; explicit return types on exported functions
+- Prefer `unknown` over `any`; optional fields use `field?: T`, not `T | null`, unless null is held state
+- Top-level helpers use `function` declarations; never prefix calls with `void`
