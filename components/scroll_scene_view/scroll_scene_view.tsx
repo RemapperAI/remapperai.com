@@ -7,7 +7,7 @@ export function ScrollSceneView() {
     const reduceMotion = useReducedMotion()
     const { scrollYProgress } = useScroll()
 
-    const linesX = useTransform(scrollYProgress, [0, 1], ['0vw', '48vw'])
+    const linesX = useTransform(scrollYProgress, [0, 1], ['0vw', '69vw'])
 
     if (reduceMotion) {
         return (
