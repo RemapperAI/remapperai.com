@@ -23,6 +23,12 @@
 # misc
 .DS_Store
 *.pem
+remapperai-static.zip
+remapperai-deploy.zip
+
+# waitlist (server-only — copy from waitlist-config.example.php)
+public/api/waitlist-config.php
+public/api/waitlist-signups.log
 
 # debug
 npm-debug.log*
